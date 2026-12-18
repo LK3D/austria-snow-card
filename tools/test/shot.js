@@ -9,6 +9,9 @@ const p=await b.newPage({viewport:{width:1280,height:800},timezoneId:'Europe/Vie
 const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.text().slice(0,150))});
 await p.clock.setFixedTime(new Date('2026-12-18T14:05:00Z'));
 await p.route('https://lawinen.at/**',r=>{const u=r.request().url();const m=u.match(/stations_(\w+)\.geojson/);if(m)return r.fulfill({body:gj(m[1]),headers:{'access-control-allow-origin':'*'}});const n=u.match(/\/([\w]+)\.smet\.gz/);return r.fulfill({body:smet(n[1]),headers:{'access-control-allow-origin':'*'}})});
+const MK=__dirname+'/mock/';
+await p.route('https://regions.avalanches.org/**',r=>{const f=MK+r.request().url().split('/').pop();return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),headers:{'access-control-allow-origin':'*'}}):r.fulfill({status:404,body:''})});
+await p.route('https://static.avalanche.report/**',r=>{const f=MK+r.request().url().split('/').pop();return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),headers:{'access-control-allow-origin':'*'}}):r.fulfill({status:404,body:''})});
 await p.route('https://liftradar.eu/**',r=>r.fulfill({status:404,body:'',headers:{'access-control-allow-origin':'*'}}));
 await p.goto('http://localhost:8767/tools/test/index.html?'+qs);
 await p.waitForTimeout(2500);

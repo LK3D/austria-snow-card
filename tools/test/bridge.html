@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#100f1a;color:#f1efe8;font-family:sans-serif}.root{--u:10px;--tx:#f1efe8;--mu:#9b98b3;--fa:#626079;--sf:#1a1828;--sf2:#24213a;--bd:rgba(255,255,255,.065)}.card{background:var(--sf);border:1px solid var(--bd);border-radius:22px}</style></head><body>
+<div class="root"><div class="wrap" style="height:330px;padding:10px"><aside style="width:420px"><button class="card blk snow" style="width:100%;text-align:left;color:inherit;padding:16px"></button></aside></div><div id="pg" style="width:1240px;height:440px;padding:10px"></div></div>
+<script type="module">
+await import('/dist/austria-snow-card.js');await import('/bridge.js');
+const st={'input_text.wand_schnee_favoriten':{state:'TAUP2,LAWI2,DAST2'}};
+const host={_h:{states:st,callService:(...a)=>console.log('svc',JSON.stringify(a))},_root:document,_$:s=>document.querySelector(s),_req(){requestAnimationFrame(()=>{document.querySelector('.snow').innerHTML=window.wandSchnee.tile(host);const r=window.wandSchnee.page(host);document.getElementById('pg').innerHTML=r[0]+'<div>SUB: '+r[1]+' | '+window.wandSchnee.sub()+'</div>'})}};
+window.__h=host;host._req();
+</script></body></html>

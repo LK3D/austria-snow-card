@@ -45,6 +45,9 @@ rep('function chart(W,H,sets,o){const L=40,', 'function chart(W,H,sets,o){const 
 # Zweisprachigkeit
 sys.path.insert(0, str(R/'tools')); import i18n, json
 for o, n, c in i18n.EDITS: rep(o, n, c)
+import avalanche
+avalanche.apply(rep)
+i18n.EN.update(avalanche.EN)
 rep("let FAVE=null,DEF=['TAUP2','LAWI2'];\n", "let FAVE=null,DEF=['TAUP2','LAWI2'],LANG='de';\nconst EN="+json.dumps(i18n.EN, ensure_ascii=False)+";\nconst TX=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;\n")
 rep("window.austriaSnowCore={\n cfg(c){", "window.austriaSnowCore={\n L:s=>TX(s),lang(x){x=String(x||'de').slice(0,2)==='de'?'de':'en';if(x!==LANG){LANG=x;S.dirty=1;ping()}},\n cfg(c){")
 assert 'wandSchnee' not in s and 'wand_schnee' not in s, [m.start() for m in re.finditer('wand.?[sS]chnee', s)][:5]
