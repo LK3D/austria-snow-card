@@ -49,12 +49,15 @@ import avalanche
 avalanche.apply(rep)
 i18n.EN.update(avalanche.EN)
 i18n.EN['Vollbild']='Full screen'
+import legend
+i18n.EN.update(legend.EN)
 rep("let FAVE=null,DEF=['TAUP2','LAWI2'];\n", "let FAVE=null,DEF=['TAUP2','LAWI2'],LANG='de';\nconst EN="+json.dumps(i18n.EN, ensure_ascii=False)+";\nconst TX=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;\n")
 rep("window.austriaSnowCore={\n cfg(c){", "window.austriaSnowCore={\n L:s=>TX(s),lang(x){x=String(x||'de').slice(0,2)==='de'?'de':'en';if(x!==LANG){LANG=x;S.dirty=1;ping()}},\n cfg(c){")
 import mobile
 mobile.apply(rep)
 import perf
 perf.apply(rep)
+legend.apply(rep)
 assert 'wandSchnee' not in s and 'wand_schnee' not in s, [m.start() for m in re.finditer('wand.?[sS]chnee', s)][:5]
 
 card = (R/'src/card.js').read_text()
