@@ -27,6 +27,11 @@ def apply(rep):
     # Gelände: hoher Ausschnitt (Vollbild Hochformat) braucht mehr Kacheln -> gröbere Zoomstufe statt gar nichts
     rep("function trReq(V,k,key){const z=trZ(k),n=256*2**z,", "function trReq(V,k,key){let z=trZ(k),n=256*2**z;const ")
     rep("const tx0=tx(lo(X0)),tx1=tx(lo(X0+W)),ty0=ty(la(Y0)),ty1=ty(la(Y0+H));if((tx1-tx0+1)*(ty1-ty0+1)>48)return;", "let tx0,tx1,ty0,ty1;for(;;){n=256*2**z;tx0=tx(lo(X0));tx1=tx(lo(X0+W));ty0=ty(la(Y0));ty1=ty(la(Y0+H));if((tx1-tx0+1)*(ty1-ty0+1)<=48)break;if(z<=6)return;z--}")
+    # Schnelles Wischen hing manchmal (Fabi 18.12.): ein Neuaufbau (Gelände/Daten fertig) ersetzte das SVG,
+    # während der Finger schon wieder unten war -> Geste ging ins Leere. Jetzt gilt jede Berührung sofort als Geste.
+    rep("sv.addEventListener('pointerdown',e=>{clearTimeout(S.upT);pt.set(", "sv.addEventListener('pointerdown',e=>{clearTimeout(S.upT);S.gest=Date.now();pt.set(")
+    rep("pt.set(e.pointerId,[e.clientX,e.clientY]);const c=cen();if(!mv", "pt.set(e.pointerId,[e.clientX,e.clientY]);S.gest=Date.now();const c=cen();if(!mv")
+    rep("if(pt.size){start();return}if(mv){", "if(pt.size){start();return}if(!mv){S.gest=0;if(S.dirty)setTimeout(ping,50)}if(mv){")
     # Konfiguration
     rep(" cfg(c){", " cfg(c){PERF=String(c.performance||'auto');")
     # Vollbild: bei Größenänderung (Vollbild an, Drehen, Adressleiste) Ausschnitt ans neue Seitenverhältnis anpassen
