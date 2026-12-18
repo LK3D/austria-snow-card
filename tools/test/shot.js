@@ -5,7 +5,7 @@ const gj=l=>JSON.stringify({type:'FeatureCollection',features:l==='stm'?ST.map((
 function smet(id){const st=ST.find(s=>s[0]===id)||[0,0,0,0,0,50];const hs=+st[5];let s='SMET 1.1 ASCII\n[HEADER]\nstation_id = '+id+'\nnodata = -999\ntz = 1\nfields = timestamp HS TA VW VW_MAX\n[DATA]\n';
  const now=Date.parse('2026-12-18T14:00:00Z');for(let t=now-60*864e5;t<=now;t+=36e5){const k=(t-(now-60*864e5))/(60*864e5);const v=Math.max(0,hs*(0.3+0.7*k)+8*Math.sin(t/3e8));s+=new Date(t+36e5).toISOString().slice(0,19)+' '+(v/100).toFixed(3)+' '+(268+5*Math.sin(t/4e7)).toFixed(2)+' '+(3+2*Math.sin(t/2e7)).toFixed(2)+' 9\n'}return s}
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
-const p=await b.newPage({viewport:{width:1280,height:800},timezoneId:'Europe/Vienna'});
+const p=await b.newPage({viewport:{width:+(process.env.VW||1280),height:+(process.env.VH||800)},deviceScaleFactor:+(process.env.DSF||1),timezoneId:'Europe/Vienna'});
 const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.text().slice(0,150))});
 await p.clock.setFixedTime(new Date('2026-12-18T14:05:00Z'));
 await p.route('https://lawinen.at/**',r=>{const u=r.request().url();const m=u.match(/stations_(\w+)\.geojson/);if(m)return r.fulfill({body:gj(m[1]),headers:{'access-control-allow-origin':'*'}});const n=u.match(/\/([\w]+)\.smet\.gz/);return r.fulfill({body:smet(n[1]),headers:{'access-control-allow-origin':'*'}})});
@@ -16,4 +16,4 @@ await p.route('https://liftradar.eu/**',r=>r.fulfill({status:404,body:'',headers
 await p.goto('http://localhost:8767/tools/test/index.html?'+qs);
 await p.waitForTimeout(2500);
 for(const s of (steps?JSON.parse(steps):[])){if(s.c)await p.evaluate(`__c.shadowRoot.querySelector('${s.c}').dispatchEvent(new MouseEvent('click',{bubbles:true,composed:true}))`);if(s.e)await p.evaluate(s.e);await p.waitForTimeout(s.w||1500)}
-await p.screenshot({path:out});console.log(out,errs.slice(0,6).join(' | '));await b.close()})();
+await p.screenshot({path:out,fullPage:!!process.env.FULL});console.log(out,errs.slice(0,6).join(' | '));await b.close()})();
