@@ -69,7 +69,12 @@ tap_action:                   # optional
 
 Code: [MIT](LICENSE). Ski-Daten: © OpenStreetMap-Mitwirkende, OpenSkiMap, [ODbL](DATA-LICENSE.md). Messwerte: Lawinenwarndienste der Länder (lawinen.at). Live-Status: LiftRadar (CC BY 4.0, Intermaps). Gelände: AWS Terrain Tiles (Mapzen). Details: [DATA-LICENSE.md](DATA-LICENSE.md).
 
-Kein offizielles Produkt der Lawinenwarndienste, von OpenSkiMap oder LiftRadar.
+## Haftungsausschluss
+
+- Dies ist ein **inoffizielles** Community-Projekt. Es steht in keiner Verbindung zu den Lawinenwarndiensten der Länder, lawinen.at, OpenSkiMap, OpenStreetMap, LiftRadar, Intermaps oder Amazon Web Services und wird von diesen weder unterstützt noch empfohlen.
+- Die Messwerte der Stationen werden **live im Browser von lawinen.at** geladen. Dieses Projekt speichert sie nicht und gibt sie nicht weiter, alle Rechte bleiben bei den Inhabern.
+- **Keine Gewähr** für Richtigkeit, Vollständigkeit oder Verfügbarkeit. Messwerte können falsch, verspätet oder lückenhaft sein. **Die Karte ist nicht zur Beurteilung der Lawinengefahr oder zur Tourenplanung gedacht.** Maßgeblich ist immer der offizielle Lawinenlagebericht.
+- Rechteinhaber, die eine Datenquelle entfernt oder geändert haben möchten, können ein [Issue eröffnen](https://github.com/LK3D/austria-snow-card/issues). Die Quelle wird dann umgehend entfernt.
 
 ## Entwicklung
 

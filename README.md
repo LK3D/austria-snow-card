@@ -68,7 +68,12 @@ tap_action:                    # optional
 
 Code: [MIT](LICENSE). Ski data: © OpenStreetMap contributors, OpenSkiMap, [ODbL](DATA-LICENSE.md). Measurements: the avalanche warning services of the Austrian states (lawinen.at). Live status: LiftRadar (CC BY 4.0, Intermaps). Terrain: AWS Terrain Tiles (Mapzen). Details: [DATA-LICENSE.md](DATA-LICENSE.md).
 
-Not an official product of the avalanche warning services, OpenSkiMap or LiftRadar.
+## Disclaimer
+
+- This is an **unofficial** community project. It is not affiliated with, endorsed by or supported by the avalanche warning services of the Austrian states, lawinen.at, OpenSkiMap, OpenStreetMap, LiftRadar, Intermaps or Amazon Web Services.
+- Station measurements are fetched **live from lawinen.at in your browser**. They are not stored or redistributed by this project, and all rights remain with their owners.
+- **No guarantee** of accuracy, completeness or availability. Measurements can be wrong, delayed or missing. **Do not use this card to judge avalanche danger or to plan tours.** Always check the official avalanche bulletin of your region.
+- If you are a rights holder and want a data source removed or changed, please [open an issue](https://github.com/LK3D/austria-snow-card/issues). It will be removed promptly.
 
 ## Development
 
