@@ -15,6 +15,7 @@ Home-Assistant-Karte für **Schneehöhen der österreichischen Lawinenwarndienst
 - **Favoriten** (bis 4): Schneehöhe 7 Tage / 30 Tage / Winter / Vorjahr, Temperatur und Wind, Werte durch Antippen ablesen
 - **Skigebiete** (≈190 Gebiete aus OpenSkiMap): Umrisse, Pisten nach Schwierigkeit, Lifte; Live-Status offen/zu über LiftRadar, Lift-/Pistenliste
 - **Gelände**: Schattenrelief in Skigebieten und Höhenlinien (AWS Terrain Tiles), Berechnung im Web Worker
+- **Lawinenwarnstufe** (EAWS): Schalter „⚠ Lawinen“ färbt die Warnregionen nach Stufe 1–5; Region antippen → Stufe nach Höhe, Lawinenprobleme, Kurztext und Gültigkeit. Stationen, Favoriten und Kachel zeigen ein kleines Stufen-Abzeichen
 - Zweite kleine Karte **Kachel** für bis zu 4 Stationen
 
 | Skigebiet | Favoriten | Kachel |
@@ -40,6 +41,7 @@ stations: [TAUP2, LAWI2]      # Standard-Favoriten
 favorites_entity: input_text.schnee_favoriten   # optional, sonst im Browser gespeichert
 ski: true                     # Skigebiete beim ersten Öffnen an
 terrain: false                # Gelände beim ersten Öffnen an
+avalanche: true               # Abzeichen mit Warnstufe (Standard an); Kartenschalter unabhängig
 language: de                  # optional: de | en, sonst HA-Sprache
 ```
 
@@ -67,13 +69,13 @@ tap_action:                   # optional
 
 ## Quellen und Lizenzen
 
-Code: [MIT](LICENSE). Ski-Daten: © OpenStreetMap-Mitwirkende, OpenSkiMap, [ODbL](DATA-LICENSE.md). Messwerte: Lawinenwarndienste der Länder (lawinen.at). Live-Status: LiftRadar (CC BY 4.0, Intermaps). Gelände: AWS Terrain Tiles (Mapzen). Details: [DATA-LICENSE.md](DATA-LICENSE.md).
+Code: [MIT](LICENSE). Ski-Daten: © OpenStreetMap-Mitwirkende, OpenSkiMap, [ODbL](DATA-LICENSE.md). Messwerte: Lawinenwarndienste der Länder (lawinen.at). Live-Status: LiftRadar (CC BY 4.0, Intermaps). Gelände: AWS Terrain Tiles (Mapzen). Lawinenwarnstufe: Lawinenwarndienste der Länder über EAWS / avalanche.report, Regionen von regions.avalanches.org. Details: [DATA-LICENSE.md](DATA-LICENSE.md).
 
 ## Haftungsausschluss
 
-- Dies ist ein **inoffizielles** Community-Projekt. Es steht in keiner Verbindung zu den Lawinenwarndiensten der Länder, lawinen.at, OpenSkiMap, OpenStreetMap, LiftRadar, Intermaps oder Amazon Web Services und wird von diesen weder unterstützt noch empfohlen.
-- Die Messwerte der Stationen werden **live im Browser von lawinen.at** geladen. Dieses Projekt speichert sie nicht und gibt sie nicht weiter, alle Rechte bleiben bei den Inhabern.
-- **Keine Gewähr** für Richtigkeit, Vollständigkeit oder Verfügbarkeit. Messwerte können falsch, verspätet oder lückenhaft sein. **Die Karte ist nicht zur Beurteilung der Lawinengefahr oder zur Tourenplanung gedacht.** Maßgeblich ist immer der offizielle Lawinenlagebericht.
+- Dies ist ein **inoffizielles** Community-Projekt. Es steht in keiner Verbindung zu den Lawinenwarndiensten der Länder, lawinen.at, EAWS, avalanche.report, OpenSkiMap, OpenStreetMap, LiftRadar, Intermaps oder Amazon Web Services und wird von diesen weder unterstützt noch empfohlen.
+- Die Messwerte der Stationen und die Lageberichte werden **live im Browser** geladen (lawinen.at, avalanche.report, regions.avalanches.org). Dieses Projekt speichert sie nicht und gibt sie nicht weiter, alle Rechte bleiben bei den Inhabern.
+- **Keine Gewähr** für Richtigkeit, Vollständigkeit oder Verfügbarkeit. Messwerte können falsch, verspätet oder lückenhaft sein. **Die Karte ist nicht zur Beurteilung der Lawinengefahr oder zur Tourenplanung gedacht.** Die angezeigte Warnstufe ist nur eine Übersicht und kann veraltet oder unvollständig sein. Maßgeblich ist immer der vollständige offizielle Lawinenlagebericht.
 - Rechteinhaber, die eine Datenquelle entfernt oder geändert haben möchten, können ein [Issue eröffnen](https://github.com/LK3D/austria-snow-card/issues). Die Quelle wird dann umgehend entfernt.
 
 ## Entwicklung

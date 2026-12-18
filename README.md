@@ -15,6 +15,7 @@ A Home Assistant dashboard card for **snow depths from the Austrian avalanche wa
 - **Favorites** (up to 4): snow depth over 7 days / 30 days / winter / last year, temperature and wind, tap the chart to read values
 - **Ski areas** (≈190 areas from OpenSkiMap): outlines, slopes by difficulty, lifts; live open/closed status from LiftRadar, list of lifts and slopes
 - **Terrain**: hillshading in ski areas and contour lines (AWS Terrain Tiles), computed in a Web Worker
+- **Avalanche danger** (EAWS): switch “⚠ Avalanche” colors the warning regions by danger level 1–5; tap a region for the level by elevation, avalanche problems, short text and validity. Stations, favorites and the tile show a small level badge
 - A small second card, the **tile**, for up to 4 stations
 - German and English, picked automatically from your Home Assistant language
 
@@ -39,6 +40,7 @@ stations: [TAUP2, LAWI2]       # default favorites
 favorites_entity: input_text.snow_favorites   # optional, otherwise stored in the browser
 ski: true                      # ski areas on when first opened
 terrain: false                 # terrain on when first opened
+avalanche: true                # danger level badges (default true); the map switch is separate
 language: en                   # optional: de | en, otherwise the HA language
 ```
 
@@ -66,13 +68,13 @@ tap_action:                    # optional
 
 ## Sources and licenses
 
-Code: [MIT](LICENSE). Ski data: © OpenStreetMap contributors, OpenSkiMap, [ODbL](DATA-LICENSE.md). Measurements: the avalanche warning services of the Austrian states (lawinen.at). Live status: LiftRadar (CC BY 4.0, Intermaps). Terrain: AWS Terrain Tiles (Mapzen). Details: [DATA-LICENSE.md](DATA-LICENSE.md).
+Code: [MIT](LICENSE). Ski data: © OpenStreetMap contributors, OpenSkiMap, [ODbL](DATA-LICENSE.md). Measurements: the avalanche warning services of the Austrian states (lawinen.at). Live status: LiftRadar (CC BY 4.0, Intermaps). Terrain: AWS Terrain Tiles (Mapzen). Avalanche danger: avalanche warning services of the Austrian states via EAWS / avalanche.report, regions from regions.avalanches.org. Details: [DATA-LICENSE.md](DATA-LICENSE.md).
 
 ## Disclaimer
 
-- This is an **unofficial** community project. It is not affiliated with, endorsed by or supported by the avalanche warning services of the Austrian states, lawinen.at, OpenSkiMap, OpenStreetMap, LiftRadar, Intermaps or Amazon Web Services.
-- Station measurements are fetched **live from lawinen.at in your browser**. They are not stored or redistributed by this project, and all rights remain with their owners.
-- **No guarantee** of accuracy, completeness or availability. Measurements can be wrong, delayed or missing. **Do not use this card to judge avalanche danger or to plan tours.** Always check the official avalanche bulletin of your region.
+- This is an **unofficial** community project. It is not affiliated with, endorsed by or supported by the avalanche warning services of the Austrian states, lawinen.at, EAWS, avalanche.report, OpenSkiMap, OpenStreetMap, LiftRadar, Intermaps or Amazon Web Services.
+- Station measurements and avalanche bulletins are fetched **live in your browser** (lawinen.at, avalanche.report, regions.avalanches.org). They are not stored or redistributed by this project, and all rights remain with their owners.
+- **No guarantee** of accuracy, completeness or availability. Measurements can be wrong, delayed or missing. **Do not use this card to judge avalanche danger or to plan tours.** The danger level shown is only an overview and may be outdated or incomplete. Always read the full official avalanche bulletin of your region.
 - If you are a rights holder and want a data source removed or changed, please [open an issue](https://github.com/LK3D/austria-snow-card/issues). It will be removed promptly.
 
 ## Development
