@@ -1,0 +1,7 @@
+{
+  "name": "Austria Snow Card",
+  "filename": "austria-snow-card.js",
+  "render_readme": true,
+  "country": ["AT"],
+  "homeassistant": "2024.8.0"
+}

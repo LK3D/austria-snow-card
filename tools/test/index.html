@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111;padding:16px;font-family:sans-serif}</style></head><body>
+<div id="w" style="display:flex;flex-direction:column;gap:16px"></div>
+<script type="module">
+import '../../dist/austria-snow-card.js';
+const q=new URLSearchParams(location.search),cfg=JSON.parse(q.get('cfg')||'{}');
+const hass={states:{},callService:(...a)=>console.log('svc',JSON.stringify(a))};
+const c=document.createElement(q.get('el')||'austria-snow-card');c.setConfig(cfg);c.hass=hass;
+if(q.get('w'))c.style.width=q.get('w')+'px';
+document.getElementById('w').appendChild(c);window.__c=c;
+</script></body></html>
