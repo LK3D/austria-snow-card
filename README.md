@@ -1,72 +1,75 @@
 # Austria Snow Card
 
-Home-Assistant-Karte für **Schneehöhen der österreichischen Lawinenwarndienste** und **Skigebiete mit Pisten, Liften und Live-Status** – auf einer zoombaren Karte.
+🇬🇧 English · 🇦🇹 [Deutsch](README.de.md)
 
-![Karte](docs/karte.png)
+A Home Assistant dashboard card for **snow depths from the Austrian avalanche warning services** and **ski areas with slopes, lifts and live status**, on one zoomable map.
 
-> Screenshots mit Beispieldaten.
+![Map](docs/map.png)
 
-## Funktionen
+> Screenshots use sample data.
 
-- **Karte** mit allen Schneemessstationen aus Steiermark, Salzburg, Kärnten und Tirol (lawinen.at), eingefärbt nach Schneehöhe oder Neuschnee 24 h
-- Zoomen mit zwei Fingern, Mausrad oder Knöpfen; Station antippen → Details, 7-Tage-Verlauf, als Favorit merken
-- **Favoriten** (bis 4): Schneehöhe 7 Tage / 30 Tage / Winter / Vorjahr, Temperatur und Wind, Werte durch Antippen ablesen
-- **Skigebiete** (≈190 Gebiete aus OpenSkiMap): Umrisse, Pisten nach Schwierigkeit, Lifte; Live-Status offen/zu über LiftRadar, Lift-/Pistenliste
-- **Gelände**: Schattenrelief in Skigebieten und Höhenlinien (AWS Terrain Tiles), Berechnung im Web Worker
-- Zweite kleine Karte **Kachel** für bis zu 4 Stationen
+## Features
 
-| Skigebiet | Favoriten | Kachel |
+- **Map** with all snow stations in Styria, Salzburg, Carinthia and Tyrol (lawinen.at), colored by snow depth or new snow in 24 h
+- Zoom with two fingers, mouse wheel or buttons; tap a station for details, a 7-day trend and to save it as a favorite
+- **Favorites** (up to 4): snow depth over 7 days / 30 days / winter / last year, temperature and wind, tap the chart to read values
+- **Ski areas** (≈190 areas from OpenSkiMap): outlines, slopes by difficulty, lifts; live open/closed status from LiftRadar, list of lifts and slopes
+- **Terrain**: hillshading in ski areas and contour lines (AWS Terrain Tiles), computed in a Web Worker
+- A small second card, the **tile**, for up to 4 stations
+- German and English, picked automatically from your Home Assistant language
+
+| Ski area | Favorites | Tile |
 |---|---|---|
-| ![](docs/skigebiet.png) | ![](docs/favoriten.png) | ![](docs/kachel.png) |
+| ![](docs/ski-area.png) | ![](docs/favorites.png) | ![](docs/tile.png) |
 
-## Installation (HACS)
+## Installation
 
-1. HACS → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/LK3D/austria-snow-card`, Typ **Dashboard**
-2. „Austria Snow Card“ herunterladen, Browser neu laden
+**HACS / Marketplace:** add `https://github.com/LK3D/austria-snow-card` as a custom repository of type **Dashboard** (Home Assistant 2026.11 and later: **Settings → Marketplace → Add from link**), install "Austria Snow Card" and reload the browser.
 
-Manuell: Inhalt von `dist/` nach `/config/www/austria-snow-card/` kopieren und `/local/austria-snow-card/austria-snow-card.js` als Ressource (JavaScript-Modul) eintragen. Der Ordner `data/` muss neben der Datei liegen.
+**Manual:** copy the contents of `dist/` to `/config/www/austria-snow-card/` and add `/local/austria-snow-card/austria-snow-card.js` as a resource (JavaScript module). The `data/` folder must stay next to the file.
 
-## Konfiguration
+## Configuration
 
 ```yaml
 type: custom:austria-snow-card
-title: Schnee Österreich      # optional
-height: 640                   # px oder CSS-Wert, z. B. 80vh
-mode: map                     # map | fav (Startansicht)
-stations: [TAUP2, LAWI2]      # Standard-Favoriten
-favorites_entity: input_text.schnee_favoriten   # optional, sonst im Browser gespeichert
-ski: true                     # Skigebiete beim ersten Öffnen an
-terrain: false                # Gelände beim ersten Öffnen an
+title: Snow Austria            # optional
+height: 640                    # px or any CSS value, e.g. 80vh
+mode: map                      # map | fav (start view)
+stations: [TAUP2, LAWI2]       # default favorites
+favorites_entity: input_text.snow_favorites   # optional, otherwise stored in the browser
+ski: true                      # ski areas on when first opened
+terrain: false                 # terrain on when first opened
+language: en                   # optional: de | en, otherwise the HA language
 ```
 
-Am besten in einer Ansicht vom Typ **Panel** oder in Sections mit voller Breite.
+Works best in a **Panel** view or a full-width section.
 
 ```yaml
 type: custom:austria-snow-tile
-title: Tauplitz · Schnee
+title: Tauplitz · Snow
 stations: [TAUP2, LAWI2]
-tap_action:                   # optional
+tap_action:                    # optional
   action: navigate
-  navigation_path: /dashboard-schnee/0
+  navigation_path: /dashboard-snow/0
 ```
 
-**Stations-IDs:** Steiermark ohne Präfix (`TAUP2`), andere Länder mit Präfix: `sbg:…`, `ktn:…`, `tir:…`. Am einfachsten: auf der Karte antippen und „☆ Favorit“ wählen.
+**Station IDs:** Styria without a prefix (`TAUP2`), other states with a prefix: `sbg:…`, `ktn:…`, `tir:…`. The easiest way: tap a station on the map and choose "☆ Favorite".
 
-**Favoriten in HA speichern:** Einen Text-Helfer (`input_text`, max. 255 Zeichen) anlegen und als `favorites_entity` angeben. Dann gelten die Favoriten auf allen Geräten.
+**Store favorites in Home Assistant:** create a text helper (`input_text`, max. 255 characters) and set it as `favorites_entity`. Your favorites are then shared across all devices.
 
-## Hinweise
+## Notes
 
-- Alle Daten werden direkt im Browser geladen (lawinen.at, liftradar.eu, AWS). Kein Konto, kein API-Key.
-- LiftRadar wird höchstens einmal pro Stunde und Skigebiet abgefragt.
-- Oberfläche derzeit auf Deutsch, dunkles Design.
-- Vorarlberg, Ober- und Niederösterreich fehlen noch (lawinen.at liefert dafür keine Stationslisten im gleichen Format).
+- All data is loaded directly in the browser (lawinen.at, liftradar.eu, AWS). No account, no API key.
+- LiftRadar is queried at most once per hour per ski area.
+- Vorarlberg, Upper and Lower Austria are not included yet (lawinen.at has no station lists for them in the same format).
+- Dark design only.
 
-## Quellen und Lizenzen
+## Sources and licenses
 
-Code: [MIT](LICENSE). Ski-Daten: © OpenStreetMap-Mitwirkende, OpenSkiMap, [ODbL](DATA-LICENSE.md). Messwerte: Lawinenwarndienste der Länder (lawinen.at). Live-Status: LiftRadar (CC BY 4.0, Intermaps). Gelände: AWS Terrain Tiles (Mapzen). Details: [DATA-LICENSE.md](DATA-LICENSE.md).
+Code: [MIT](LICENSE). Ski data: © OpenStreetMap contributors, OpenSkiMap, [ODbL](DATA-LICENSE.md). Measurements: the avalanche warning services of the Austrian states (lawinen.at). Live status: LiftRadar (CC BY 4.0, Intermaps). Terrain: AWS Terrain Tiles (Mapzen). Details: [DATA-LICENSE.md](DATA-LICENSE.md).
 
-Kein offizielles Produkt der Lawinenwarndienste, von OpenSkiMap oder LiftRadar.
+Not an official product of the avalanche warning services, OpenSkiMap or LiftRadar.
 
-## Entwicklung
+## Development
 
-`python3 tools/build.py` baut `dist/` aus `src/`. Testseite: `tools/test/` (Playwright, Beispieldaten). Die Generatoren für die Ski-Daten liegen in `tools/data-gen/` (noch nicht automatisiert).
+`python3 tools/build.py` builds `dist/` from `src/`; translations are in `tools/i18n.py`. Test page: `tools/test/` (Playwright, sample data). The generators for the ski data are in `tools/data-gen/` (not automated yet).

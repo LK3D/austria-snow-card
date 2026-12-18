@@ -1,11 +1,11 @@
-# Daten und Quellen
+# Data and sources
 
-| Daten | Quelle | Lizenz / Bedingungen | Im Repo? |
+| Data | Source | License / terms | In this repo? |
 |---|---|---|---|
-| Skigebiete, Pisten, Lifte (`dist/data/*.js`, Stmk-Gebiete im Kartencode) | [OpenSkiMap](https://openskimap.org), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) – abgeleitete Datenbank, gleiche Lizenz | ja |
-| Messwerte der Schneestationen | Lawinenwarndienste der Länder über [lawinen.at](https://lawinen.at) | Nutzungsbedingungen noch nicht geklärt – wird nur live im Browser geladen, nicht weitergegeben | nein |
-| Live-Status Lifte/Pisten | [LiftRadar](https://liftradar.eu) (Daten Intermaps) | CC BY 4.0, max. 1 Abruf pro Stunde und Skigebiet | nein (live) |
-| Gelände (Relief, Höhenlinien) | [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen; SRTM, EU-DEM u. a.) | Quellenangabe laut Registry | nein (live) |
-| Landesgrenzen | vereinfacht aus [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (Statistik Austria) | noch zu prüfen | ja (im Kartencode) |
+| Ski areas, slopes, lifts (`dist/data/*.js`, Styrian areas inside the card code) | [OpenSkiMap](https://openskimap.org), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), derived database under the same license | yes |
+| Snow station measurements | Avalanche warning services of the Austrian states via [lawinen.at](https://lawinen.at) | Terms of use not yet confirmed; loaded live in the browser only, not redistributed | no |
+| Live lift/slope status | [LiftRadar](https://liftradar.eu) (data: Intermaps) | CC BY 4.0, max. one request per hour per ski area | no (live) |
+| Terrain (hillshade, contours) | [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen; SRTM, EU-DEM and others) | Attribution as listed in the registry | no (live) |
+| State borders | simplified from [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (Statistik Austria) | still to be checked | yes (inside the card code) |
 
-Stand der eingebauten Ski-Daten: 18.12.2026.
+Ski data as of 18 Dec 2026.

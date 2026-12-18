@@ -18,7 +18,7 @@ const ascCore=()=>window.austriaSnowCore;
 class AustriaSnowBase extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'});this._root=this.shadowRoot;this._last='';}
  _$(s){return this.shadowRoot.querySelector(s)}
- set hass(h){const f=!this._h;this._h=h;if(f)this._req()}
+ set hass(h){const f=!this._h;this._h=h;const c=this._cfg||{},lg=c.language||(h&&((h.locale&&h.locale.language)||h.language))||'de';ascCore().lang(lg);if(f)this._req()}
  get hass(){return this._h}
  _req(){if(this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=0;if(!this.isConnected)return;try{this._update()}catch(e){console.error('austria-snow-card',e)}})}
  connectedCallback(){this._req();if(!this._iv)this._iv=setInterval(()=>this._req(),3e4)}
@@ -27,13 +27,13 @@ class AustriaSnowBase extends HTMLElement{
 class AustriaSnowCard extends AustriaSnowBase{
  static getStubConfig(){return{stations:['TAUP2','LAWI2'],mode:'map',ski:true}}
  setConfig(c){this._cfg=Object.assign({},c||{});ascCore().cfg(this._cfg);
-  this.shadowRoot.innerHTML=`<style>${ASC_CSS}</style><ha-card class="big" style="--asc-h:${/^\d+$/.test(String(this._cfg.height||''))?this._cfg.height+'px':ascEsc(this._cfg.height||'640px')}"><div class="root"><div class="hd"><b>${ascEsc(this._cfg.title||'Schnee Österreich')}</b><span></span></div><div class="bd"></div></div></ha-card>`;
+  this.shadowRoot.innerHTML=`<style>${ASC_CSS}</style><ha-card class="big" style="--asc-h:${/^\d+$/.test(String(this._cfg.height||''))?this._cfg.height+'px':ascEsc(this._cfg.height||'640px')}"><div class="root"><div class="hd"><b></b><span></span></div><div class="bd"></div></div></ha-card>`;
   this._last='';const r=this.shadowRoot;
   r.addEventListener('click',e=>{const t=e.composedPath().find(n=>n&&n.dataset&&n.dataset.a==='wsx');if(!t)return;e.preventDefault();ascCore().set(t.dataset.k,t.dataset.o)});
   this._req()}
  getCardSize(){return 12}
  getGridOptions(){return{columns:'full',rows:12,min_rows:8}}
- _update(){const r=ascCore().page(this);if(!r)return;const [html,sub]=r,bd=this._$('.bd');if(bd&&html!==this._last){bd.innerHTML=html;this._last=html}const sp=this._$('.hd span');if(sp&&sp.textContent!==sub)sp.textContent=sub||''}
+ _update(){const tb=this._$('.hd b'),tt=this._cfg.title||ascCore().L('Schnee Österreich');if(tb&&tb.textContent!==tt)tb.textContent=tt;const r=ascCore().page(this);if(!r)return;const [html,sub]=r,bd=this._$('.bd');if(bd&&html!==this._last){bd.innerHTML=html;this._last=html}const sp=this._$('.hd span');if(sp&&sp.textContent!==sub)sp.textContent=sub||''}
 }
 class AustriaSnowTile extends AustriaSnowBase{
  static getStubConfig(){return{stations:['TAUP2','LAWI2'],title:'Tauplitz · Schnee'}}
@@ -49,6 +49,6 @@ if(!customElements.get('austria-snow-card'))customElements.define('austria-snow-
 if(!customElements.get('austria-snow-tile'))customElements.define('austria-snow-tile',AustriaSnowTile);
 window.customCards=window.customCards||[];
 if(!window.customCards.some(c=>c.type==='austria-snow-card'))window.customCards.push(
- {type:'austria-snow-card',name:'Austria Snow – Karte',description:'Schneehöhen der Lawinenwarndienste und Skigebiete mit Pisten, Liften und Live-Status',preview:false,documentationURL:'https://github.com/LK3D/austria-snow-card'},
- {type:'austria-snow-tile',name:'Austria Snow – Kachel',description:'Schneehöhe und Neuschnee von bis zu 4 Messstationen',preview:false,documentationURL:'https://github.com/LK3D/austria-snow-card'});
+ {type:'austria-snow-card',name:'Austria Snow Card',description:'Snow depths from the Austrian avalanche services and ski areas with slopes, lifts and live status',preview:false,documentationURL:'https://github.com/LK3D/austria-snow-card'},
+ {type:'austria-snow-tile',name:'Austria Snow Tile',description:'Snow depth and new snow of up to 4 stations',preview:false,documentationURL:'https://github.com/LK3D/austria-snow-card'});
 console.info('%c AUSTRIA-SNOW-CARD %c v@VERSION@ ','background:#4f8fe8;color:#fff;border-radius:3px 0 0 3px','background:#222;color:#fff;border-radius:0 3px 3px 0');

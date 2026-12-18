@@ -40,6 +40,13 @@ rep("${n<=2&&F.every(id=>/^(TAUP|LAWI)/.test(id))?'Tauplitz · ':''}Schnee<span"
 rep("<div class=\"wsft\">7 Tage · antippen für Verlauf</div>", "<div class=\"wsft\">7 Tage</div>")
 # Konfiguration von außen
 rep("window.austriaSnowCore={", "window.austriaSnowCore={\n cfg(c){if(c.favorites_entity!==undefined)FAVE=c.favorites_entity||null;if(Array.isArray(c.stations)&&c.stations.length)DEF=c.stations.map(String).slice(0,4);if(c.mode&&!S._m0){S._m0=1;S.mode=c.mode==='map'?'map':'fav'}if(c.ski!==undefined&&!S._s0){S._s0=1;try{if(localStorage.getItem('austriaSnowSki')==null)SKON=!!c.ski}catch(e){SKON=!!c.ski}}if(c.terrain!==undefined&&!S._t0){S._t0=1;try{if(localStorage.getItem('austriaSnowTerrain')==null)GEON=!!c.terrain}catch(e){GEON=!!c.terrain}}S.dirty=1},")
+# Achsenbeschriftung „150 cm“ wurde links abgeschnitten
+rep('function chart(W,H,sets,o){const L=40,', 'function chart(W,H,sets,o){const L=52,')
+# Zweisprachigkeit
+sys.path.insert(0, str(R/'tools')); import i18n, json
+for o, n, c in i18n.EDITS: rep(o, n, c)
+rep("let FAVE=null,DEF=['TAUP2','LAWI2'];\n", "let FAVE=null,DEF=['TAUP2','LAWI2'],LANG='de';\nconst EN="+json.dumps(i18n.EN, ensure_ascii=False)+";\nconst TX=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;\n")
+rep("window.austriaSnowCore={\n cfg(c){", "window.austriaSnowCore={\n L:s=>TX(s),lang(x){x=String(x||'de').slice(0,2)==='de'?'de':'en';if(x!==LANG){LANG=x;S.dirty=1;ping()}},\n cfg(c){")
 assert 'wandSchnee' not in s and 'wand_schnee' not in s, [m.start() for m in re.finditer('wand.?[sS]chnee', s)][:5]
 
 card = (R/'src/card.js').read_text()

@@ -3,7 +3,7 @@
 <script type="module">
 import '../../dist/austria-snow-card.js';
 const q=new URLSearchParams(location.search),cfg=JSON.parse(q.get('cfg')||'{}');
-const hass={states:{},callService:(...a)=>console.log('svc',JSON.stringify(a))};
+const hass={locale:{language:q.get('lang')||'de'},states:{},callService:(...a)=>console.log('svc',JSON.stringify(a))};
 const c=document.createElement(q.get('el')||'austria-snow-card');c.setConfig(cfg);c.hass=hass;
 if(q.get('w'))c.style.width=q.get('w')+'px';
 document.getElementById('w').appendChild(c);window.__c=c;

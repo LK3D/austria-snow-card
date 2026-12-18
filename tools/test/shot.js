@@ -10,7 +10,7 @@ const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.
 await p.clock.setFixedTime(new Date('2026-12-18T14:05:00Z'));
 await p.route('https://lawinen.at/**',r=>{const u=r.request().url();const m=u.match(/stations_(\w+)\.geojson/);if(m)return r.fulfill({body:gj(m[1]),headers:{'access-control-allow-origin':'*'}});const n=u.match(/\/([\w]+)\.smet\.gz/);return r.fulfill({body:smet(n[1]),headers:{'access-control-allow-origin':'*'}})});
 await p.route('https://liftradar.eu/**',r=>r.fulfill({status:404,body:'',headers:{'access-control-allow-origin':'*'}}));
-await p.goto('http://localhost:8766/tools/test/index.html?'+qs);
+await p.goto('http://localhost:8767/tools/test/index.html?'+qs);
 await p.waitForTimeout(2500);
 for(const s of (steps?JSON.parse(steps):[])){if(s.c)await p.evaluate(`__c.shadowRoot.querySelector('${s.c}').dispatchEvent(new MouseEvent('click',{bubbles:true,composed:true}))`);if(s.e)await p.evaluate(s.e);await p.waitForTimeout(s.w||1500)}
 await p.screenshot({path:out});console.log(out,errs.slice(0,6).join(' | '));await b.close()})();
