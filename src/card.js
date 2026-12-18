@@ -40,7 +40,7 @@ button{font-family:inherit}
 .big.full .root{height:100%!important}.full .hd,.full .wstb,.full .wsdp{display:none!important}
 .full .wsp{height:100%!important}.full .wsp>div[style*="display:flex"]{flex:1!important;min-height:0}
 .full .wsmap{flex:1!important;height:auto!important;border-radius:0}.full .wsmap svg{aspect-ratio:auto!important;flex:1!important;min-height:0;height:auto}
-.full .wsfs{background:#e2a33c!important;color:#1a1828!important}.narrow .wsch>*{width:auto!important;min-width:0}
+.full .wsfs{background:#e2a33c!important;color:#1a1828!important}.narrow.full .wsml2{font-size:calc(var(--u)*.85);min-height:0;gap:calc(var(--u)*.3) calc(var(--u)*1)}.narrow .wsch>*{width:auto!important;min-width:0}
 `;
 const ascEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ascCore=()=>window.austriaSnowCore;
@@ -60,7 +60,7 @@ class AustriaSnowCard extends AustriaSnowBase{
   this._last='';const r=this.shadowRoot;
   r.addEventListener('click',e=>{const t=e.composedPath().find(n=>n&&n.dataset&&n.dataset.a==='wsx');if(!t)return;e.preventDefault();ascCore().set(t.dataset.k,t.dataset.o)});
   this._req()}
- connectedCallback(){super.connectedCallback();if(!this._ro){this._ro=new ResizeObserver(e=>{const w=e[0].contentRect.width,n=w>0&&w<640,c=this._$('ha-card');if(n!==!!this._nw||(c&&n!==c.classList.contains('narrow'))){this._nw=n;if(c)c.classList.toggle('narrow',n);const k=ascCore();k&&k.redraw&&k.redraw();this._req()}});this._ro.observe(this)}}
+ connectedCallback(){super.connectedCallback();if(!this._ro){this._ro=new ResizeObserver(e=>{const w=e[0].contentRect.width,n=w>0&&w<640,c=this._$('ha-card');if(n!==!!this._nw||(c&&n!==c.classList.contains('narrow'))){this._nw=n;if(c)c.classList.toggle('narrow',n);const k=ascCore();k&&k.redraw&&k.redraw();this._req()}else if(c&&c.classList.contains('full')){clearTimeout(this._rzT);this._rzT=setTimeout(()=>{const k=ascCore();k&&k.redraw&&k.redraw();this._req()},120)}});this._ro.observe(this)}}
  _full(on){const c=this._$('ha-card');if(!c)return;c.classList.toggle('full',on);
   try{if(on&&!document.fullscreenElement&&this.requestFullscreen)this.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement===this)document.exitFullscreen()}catch(e){}
   if(!this._fsl){this._fsl=1;document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&c.classList.contains('full')){const k=ascCore();k&&k.set('full','0')}})}

@@ -16,4 +16,4 @@ await p.route('https://liftradar.eu/**',r=>r.fulfill({status:404,body:'',headers
 await p.goto('http://localhost:8767/tools/test/index.html?'+qs);
 await p.waitForTimeout(2500);
 for(const s of (steps?JSON.parse(steps):[])){if(s.c)await p.evaluate(`__c.shadowRoot.querySelector('${s.c}').dispatchEvent(new MouseEvent('click',{bubbles:true,composed:true}))`);if(s.e)await p.evaluate(s.e);await p.waitForTimeout(s.w||1500)}
-await p.screenshot({path:out,fullPage:!!process.env.FULL});console.log(out,errs.slice(0,6).join(' | '));await b.close()})();
+await p.screenshot({path:out,fullPage:!!process.env.FULL});console.log(out,errs.filter(e=>!/liftradar|404/.test(e)).slice(0,8).join(' | '));await b.close()})();
