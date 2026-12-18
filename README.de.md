@@ -16,6 +16,7 @@ Home-Assistant-Karte für **Schneehöhen der österreichischen Lawinenwarndienst
 - **Skigebiete** (≈190 Gebiete aus OpenSkiMap): Umrisse, Pisten nach Schwierigkeit, Lifte; Live-Status offen/zu über LiftRadar, Lift-/Pistenliste
 - **Gelände**: Schattenrelief in Skigebieten und Höhenlinien (AWS Terrain Tiles), Berechnung im Web Worker
 - **Lawinenwarnstufe** (EAWS): Schalter „⚠ Lawinen“ färbt die Warnregionen nach Stufe 1–5; Region antippen → Stufe nach Höhe, Lawinenprobleme, Kurztext und Gültigkeit. Stationen, Favoriten und Kachel zeigen ein kleines Stufen-Abzeichen
+- **Handy-Layout**: unter 640 px Breite alles untereinander (Karte oben, Details darunter) mit größeren Knöpfen
 - Zweite kleine Karte **Kachel** für bis zu 4 Stationen
 
 | Skigebiet | Favoriten | Kachel |

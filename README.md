@@ -16,6 +16,7 @@ A Home Assistant dashboard card for **snow depths from the Austrian avalanche wa
 - **Ski areas** (≈190 areas from OpenSkiMap): outlines, slopes by difficulty, lifts; live open/closed status from LiftRadar, list of lifts and slopes
 - **Terrain**: hillshading in ski areas and contour lines (AWS Terrain Tiles), computed in a Web Worker
 - **Avalanche danger** (EAWS): switch “⚠ Avalanche” colors the warning regions by danger level 1–5; tap a region for the level by elevation, avalanche problems, short text and validity. Stations, favorites and the tile show a small level badge
+- **Phone layout**: below 640 px width everything is stacked (map on top, details below) with larger buttons
 - A small second card, the **tile**, for up to 4 stations
 - German and English, picked automatically from your Home Assistant language
 
