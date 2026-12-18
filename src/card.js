@@ -23,7 +23,7 @@ button{font-family:inherit}
 .narrow .wsp>div[style*="display:flex"]{flex-direction:column!important;gap:calc(var(--u)*1.2)!important}
 .narrow .wsmap{flex:none!important;height:auto;padding:calc(var(--u)*5.4) calc(var(--u)*.6) calc(var(--u)*.6)!important}.narrow .wsmap svg{flex:none;height:auto;aspect-ratio:820/470}
 .narrow .wszl{left:calc(var(--u)*1);top:calc(var(--u)*1);gap:calc(var(--u)*.4)}.narrow .wszl .wssk{margin-left:0}.narrow .wszl button{padding:calc(var(--u)*.9) calc(var(--u)*1);font-size:calc(var(--u)*1.35);border-radius:calc(var(--u)*1.6)}
-.narrow .wszb{top:calc(var(--u)*1);right:calc(var(--u)*1)}.narrow .wszb button:not(:last-child){display:none}.narrow .wszb button{width:calc(var(--u)*3.8);height:calc(var(--u)*3.8);line-height:calc(var(--u)*3.8);font-size:calc(var(--u)*2)}
+.narrow .wszb{top:calc(var(--u)*1);right:calc(var(--u)*1)}.narrow .wszb button:nth-child(-n+2){display:none}.narrow .wszb button{width:calc(var(--u)*3.8);height:calc(var(--u)*3.8);line-height:calc(var(--u)*3.8);font-size:calc(var(--u)*2)}
 .narrow .wsvl{display:none}
 .narrow .wsml2{height:auto;min-height:calc(var(--u)*2.4);font-size:calc(var(--u)*1.2)}
 .narrow .wsdp{width:auto!important;overflow:visible}
@@ -34,7 +34,13 @@ button{font-family:inherit}
 .narrow .wsm{flex-wrap:wrap;gap:calc(var(--u)*1.2)}.narrow .wsi{flex-basis:100%}
 .narrow .wsh{flex-wrap:wrap;gap:calc(var(--u)*.6)}.narrow .wsh .wsseg{width:100%}
 .narrow .wsrt{border-left:0;padding-left:0;border-top:1px solid var(--bd);padding-top:calc(var(--u)*1.4);margin-top:calc(var(--u)*1.4)}
-.narrow .wsch{flex-direction:column}.narrow .wsch>*{width:auto!important;min-width:0}
+.narrow .wsch{flex-direction:column}
+/* Vollbild: nur die Karte, ganze Fläche */
+.big.full{position:fixed;inset:0;z-index:9;height:100vh!important;height:100dvh!important;border-radius:0}
+.big.full .root{height:100%!important}.full .hd,.full .wstb,.full .wsdp{display:none!important}
+.full .wsp{height:100%!important}.full .wsp>div[style*="display:flex"]{flex:1!important;min-height:0}
+.full .wsmap{flex:1!important;height:auto!important;border-radius:0}.full .wsmap svg{aspect-ratio:auto!important;flex:1!important;min-height:0;height:auto}
+.full .wsfs{background:#e2a33c!important;color:#1a1828!important}.narrow .wsch>*{width:auto!important;min-width:0}
 `;
 const ascEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ascCore=()=>window.austriaSnowCore;
@@ -55,6 +61,10 @@ class AustriaSnowCard extends AustriaSnowBase{
   r.addEventListener('click',e=>{const t=e.composedPath().find(n=>n&&n.dataset&&n.dataset.a==='wsx');if(!t)return;e.preventDefault();ascCore().set(t.dataset.k,t.dataset.o)});
   this._req()}
  connectedCallback(){super.connectedCallback();if(!this._ro){this._ro=new ResizeObserver(e=>{const w=e[0].contentRect.width,n=w>0&&w<640,c=this._$('ha-card');if(n!==!!this._nw||(c&&n!==c.classList.contains('narrow'))){this._nw=n;if(c)c.classList.toggle('narrow',n);const k=ascCore();k&&k.redraw&&k.redraw();this._req()}});this._ro.observe(this)}}
+ _full(on){const c=this._$('ha-card');if(!c)return;c.classList.toggle('full',on);
+  try{if(on&&!document.fullscreenElement&&this.requestFullscreen)this.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement===this)document.exitFullscreen()}catch(e){}
+  if(!this._fsl){this._fsl=1;document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&c.classList.contains('full')){const k=ascCore();k&&k.set('full','0')}})}
+  const k=ascCore();k&&k.redraw&&k.redraw();this._req()}
  getCardSize(){return 12}
  getGridOptions(){return{columns:'full',rows:12,min_rows:8}}
  _update(){const tb=this._$('.hd b'),tt=this._cfg.title||ascCore().L('Schnee Österreich');if(tb&&tb.textContent!==tt)tb.textContent=tt;const r=ascCore().page(this);if(!r)return;const [html,sub]=r,bd=this._$('.bd');if(bd&&html!==this._last){bd.innerHTML=html;this._last=html}const sp=this._$('.hd span');if(sp&&sp.textContent!==sub)sp.textContent=sub||''}
