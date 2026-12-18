@@ -122,7 +122,7 @@ const CSS=`<style>
 .wsvl{position:absolute;left:calc(var(--u)*2.2);top:calc(var(--u)*6.6);display:flex;flex-direction:column;padding:calc(var(--u)*.7) calc(var(--u)*.9);background:rgba(22,21,31,.82);border:1px solid var(--bd);border-radius:calc(var(--u)*1);font-size:calc(var(--u)*1.1);color:var(--mu);pointer-events:none}
 .wsvl div{display:flex;align-items:center;gap:calc(var(--u)*.6);height:calc(var(--u)*2.3)}.wsvl i{width:calc(var(--u)*1.2);align-self:stretch}.wsvl div:nth-child(2) i{border-radius:3px 3px 0 0}.wsvl div:last-child i{border-radius:0 0 3px 3px}
 .wsvl b{font-weight:600;color:var(--tx);font-size:calc(var(--u)*1.05);margin-bottom:calc(var(--u)*.4)}
-.wsml2{display:flex;gap:calc(var(--u)*.4) calc(var(--u)*1.3);align-items:center;flex-wrap:wrap;font-size:calc(var(--u)*1.15);color:var(--mu);min-height:calc(var(--u)*2.2)}.wsml2 span{display:inline-flex;align-items:center;white-space:nowrap}
+.wsml2{height:calc(var(--u)*5.2);flex:none;align-content:flex-end;overflow:hidden;display:flex;gap:calc(var(--u)*.4) calc(var(--u)*1.3);align-items:center;flex-wrap:wrap;font-size:calc(var(--u)*1.15);color:var(--mu);min-height:calc(var(--u)*2.2)}.wsml2 span{display:inline-flex;align-items:center;white-space:nowrap}
 .wsml2 svg{width:calc(var(--u)*2.8);height:calc(var(--u)*1.4);margin-right:calc(var(--u)*.45);flex:none}.wsml2 .sep{width:1px;height:calc(var(--u)*1.6);background:var(--bd)}.wsml2 .at{margin-left:auto;font-size:calc(var(--u)*.95);color:var(--fa,#6f6c80)}
 .wsll{flex:1;min-height:0;overflow-y:auto;margin:0 calc(var(--u)*-.6);padding:0 calc(var(--u)*.6);overscroll-behavior:contain;touch-action:pan-y}
 .wsli{display:flex;align-items:center;gap:calc(var(--u)*.7);font-size:calc(var(--u)*1.3);color:var(--tx);padding:calc(var(--u)*.55) calc(var(--u)*.4);border-top:1px solid var(--bd);cursor:pointer}.wsli.wzu{color:var(--mu)}.wsli.hl{background:rgba(255,216,74,.13);border-radius:calc(var(--u)*.6)}
@@ -393,7 +393,7 @@ function mapPage(){const F=favs(),ids=Object.keys(S.cur||{}).filter(id=>hasHS(id
   <div class="wsfl">${Date.now()-S.flT<6e3?esc(S.fl):''}</div>
   <div class="wsk" style="margin-top:calc(var(--u)*.2)">${TX('Am meisten Schnee')}${S.zv?TX(' · im Ausschnitt'):''}</div>${top.map(t=>`<div class="wstop" data-a="wsx" data-k="sel" data-o="${t}">${esc(nm(t))}<b>${fx(P(t).HS*100)} cm</b></div>`).join('')}</div>`;
  return `<div class="wsp"><div class="wstb">${seg('mode',[['fav',TX('★ Favoriten')],['map',TX('Karte')]],'map')}${seg('mm',[['hs',TX('Schneehöhe')],['d',TX('Neuschnee 24 h')]],S.mm)}<span class="wsx2">${TX('Punkt antippen · zwei Finger/Mausrad = zoomen · Ringe = Favoriten (max. 4)')}${S.linE?' · Tirol-LWD nicht erreichbar':''}</span></div>
- <div style="flex:1;min-height:0;display:flex;gap:calc(var(--u)*1.6)"><div class="card wsmap">${g}${zb}${vl}${(LWON&&(S.lwr||!leg))?`<div class="wsml2">${lwLeg()}</div>`:leg?`<div class="wsml2">${leg}</div>`:''}</div>${dp}</div></div>`}
+ <div style="flex:1;min-height:0;display:flex;gap:calc(var(--u)*1.6)"><div class="card wsmap">${g}${zb}${vl}<div class="wsml2">${(LWON&&(S.lwr||!leg))?lwLeg():leg||''}</div></div>${dp}</div></div>`}
 /* Pinch/Pan auf der Karte: viewBox direkt am SVG ändern, am Ende in S.zv übernehmen */
 function bindMap(host){const R0=host&&host._root;if(R0&&!R0._wsm){R0._wsm=1;let dn=null;
   R0.addEventListener('pointerdown',e=>{dn=e.pointerType==='mouse'&&!e.button&&e.composedPath().some(n=>n.classList&&n.classList.contains('wsmap'))?[e.clientX,e.clientY]:null},true);

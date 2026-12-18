@@ -102,8 +102,10 @@ def apply(rep):
     rep("<span>${TX('Neuschnee 24 h')}</span></div></div>\n  ${sp.length?chart(320,80",
         "<span>${TX('Neuschnee 24 h')}</span></div></div>\n  ${lwBadge([sel])?`<div style=\"margin:calc(var(--u)*.2) 0 calc(var(--u)*.4)\">${lwBadge([sel])}</div>`:''}\n  ${sp.length?chart(320,80")
     # Legende
+    # Legendenzeile immer mit fester Höhe, damit die Karte beim Umschalten nicht springt (Fabi 18.12.)
     rep("${leg?`<div class=\"wsml2\">${leg}</div>`:''}",
-        "${(LWON&&(S.lwr||!leg))?`<div class=\"wsml2\">${lwLeg()}</div>`:leg?`<div class=\"wsml2\">${leg}</div>`:''}")
+        "<div class=\"wsml2\">${(LWON&&(S.lwr||!leg))?lwLeg():leg||''}</div>")
+    rep(".wsml2{display:flex;", ".wsml2{height:calc(var(--u)*5.2);flex:none;align-content:flex-end;overflow:hidden;display:flex;")
     # Bedienung
     rep("else if(k==='geon'){",
         "else if(k==='lwon'){LWON=!LWON;if(!LWON)S.lwr=null;try{localStorage.setItem('austriaSnowAval',LWON?'1':'0')}catch(e){}}"
